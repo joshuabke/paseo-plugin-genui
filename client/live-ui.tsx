@@ -19,6 +19,7 @@ import { useAudioLoader, useImageLoader, useLoadedData, useTextLoader, type File
 import { composeReply } from "../shared/logic/reply";
 import { RenderNodes } from "./render";
 import { clearQueue, queueOf, setQueued as setQueuedFor, useReplyQueue } from "./reply-queue";
+import { BleedArea } from "./bleed";
 import { UiRuntimeContext, type UiRuntime } from "./runtime";
 import { canRenderWebIframe, mountSandboxedAppIframe, openWorkspaceFile, readStorage, writeStorage } from "./web";
 
@@ -524,18 +525,20 @@ export function TimelineBlockItem({
   }
 
   return (
-    <SpecBlockView
-      code={code}
-      complete={complete}
-      stateKey={stateKey}
-      scope={{ agentId }}
-      send={send}
-      openFile={layout.platform === "web" ? openWorkspaceFile : null}
-      playAudio={playAudio}
-      theme={theme}
-      compact={layout.compact}
-      platform={layout.platform}
-    />
+    <BleedArea enabled={layout.platform === "web" && !layout.compact}>
+      <SpecBlockView
+        code={code}
+        complete={complete}
+        stateKey={stateKey}
+        scope={{ agentId }}
+        send={send}
+        openFile={layout.platform === "web" ? openWorkspaceFile : null}
+        playAudio={playAudio}
+        theme={theme}
+        compact={layout.compact}
+        platform={layout.platform}
+      />
+    </BleedArea>
   );
 }
 

@@ -17,6 +17,7 @@ import { isNode, text, type Props } from "../../shared/logic/values";
 import { MarkdownText } from "../markdown";
 import { RenderNode } from "../node-renderer";
 import { useUiRuntime } from "../runtime";
+import { useBleed } from "../bleed";
 
 const ARROW = 4;
 const MIN_MEASURABLE = 120;
@@ -57,6 +58,7 @@ export function Diagram({ props }: { props: Props }) {
   const [popped, setPopped] = useState(false);
   const [available, setAvailable] = useState(0);
   const [zoom, setZoom] = useState(1);
+  useBleed(parsed.kind === "unsupported" ? 0 : naturalSize(parsed).width, available);
 
   if (parsed.kind === "unsupported") {
     return (

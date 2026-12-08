@@ -32,6 +32,7 @@ import { ErrorLine, RenderNode } from "../node-renderer";
 import { InTableContext, propsKey, toneColor, usePersistedState, useUiRuntime } from "../runtime";
 import { hasOwnNumber } from "../../shared/logic/reply";
 import { useItemFeedback } from "./feedback";
+import { useBleed } from "../bleed";
 
 export function Table({ props }: { props: Props }) {
   const { theme, compact } = useUiRuntime();
@@ -41,10 +42,18 @@ export function Table({ props }: { props: Props }) {
   });
   const rows = list(props.rows);
   const feedback = useItemFeedback(`table:${propsKey(props.rows)}`, { comments: props.comments === true, editable: false });
+  const [contentWidth, setContentWidth] = useState(0);
+  const [boxWidth, setBoxWidth] = useState(0);
+  useBleed(contentWidth, boxWidth);
 
   return (
     <InTableContext.Provider value={true}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={!compact}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={!compact}
+        onLayout={(e) => setBoxWidth(Math.round(e.nativeEvent.layout.width))}
+        onContentSizeChange={(w) => setContentWidth(Math.round(w))}
+      >
         <View
           style={{
             borderRadius: 8,
