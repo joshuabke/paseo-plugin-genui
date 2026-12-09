@@ -165,7 +165,7 @@ export function Table({ props }: { props: Props }) {
                       style={cellStyle(cIdx)}
                     >
                       {isNode(cell) ? (
-                        <RenderNode node={cell} />
+                        <RenderNode node={cell} instanceKey={`${cell.key}:${rIdx}:${cIdx}`} />
                       ) : (
                         <Text selectable style={{ color: theme.colors.foreground, fontSize: 12.5 }}>
                           {text(cell)}
